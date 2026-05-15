@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Hub - Compare 9+ AI Models</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo">🎛️ CONTROL ROOM • AI MODEL HUB</div>
+        <div class="token-usage">
+            📊 <span id="tokensUsed">0</span> / <span id="tokenLimit">3000000</span> tokens
+            <div class="token-bar">
+                <div class="token-fill" id="tokenFill"></div>
+            </div>
+        </div>
+        <div class="user-info" id="userInfo">
+            <button id="loginBtn" class="login-btn">🔐 Google Login</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div style="margin-bottom: 20px;">
+                <div style="font-size: 12px; color: #888; margin-bottom: 12px;">🎯 ACTIVE MODELS</div>
+                <div class="model-list" id="modelList"></div>
+            </div>
+
+            <button class="super-fiesta-btn" id="superFiestaBtn">
+                🚀 Super Fiesta OFF
+            </button>
+
+            <div style="margin-top: 30px;">
+                <div class="nav-item active" data-tab="chat">💬 Chat</div>
+                <div class="nav-item" data-tab="timeline">📅 Timeline</div>
+                <div class="nav-item" data-tab="projects">📁 Projects</div>
+                <div class="nav-item" data-tab="avatars">👥 Avatars</div>
+                <div class="nav-item" data-tab="games">🎮 Games</div>
+                <div class="nav-item" data-tab="images">🎨 Image Gen</div>
+                <div class="nav-item admin-only" data-tab="admin" id="adminTab" style="display: none;">🔧 Admin Panel</div>
+            </div>
+        </div>
+
+        <!-- CENTER CHAT AREA -->
+        <div class="chat-area">
+            <div class="model-strip" id="modelStrip"></div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h2>✨ Welcome to AI Model Hub</h2>
+                    <p>Compare responses from 9+ premium AI models side by side</p>
+                    <p>👇 Type your question below to get started</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-box">
+                    <textarea id="userInput" placeholder="Ask anything... (Press Enter to send)"></textarea>
+                    <button id="sendBtn" class="send-btn">Send →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel" id="rightPanel">
+            <div id="timelinePanel" class="panel-content active">
+                <h3>📅 Conversation Timeline</h3>
+                <div id="timelineList"></div>
+            </div>
+            <div id="projectsPanel" class="panel-content">
+                <h3>📁 Custom Projects</h3>
+                <button id="newProjectBtn" class="action-btn">+ New Project</button>
+                <div id="projectsList"></div>
+            </div>
+            <div id="avatarsPanel" class="panel-content">
+                <h3>👥 AI Avatars</h3>
+                <button id="newAvatarBtn" class="action-btn">+ Create Avatar</button>
+                <div id="avatarsList"></div>
+            </div>
+            <div id="gamesPanel" class="panel-content">
+                <h3>🎮 Quick Games</h3>
+                <div class="game-card" onclick="playGame('memory')">🧠 Memory Challenge</div>
+                <div class="game-card" onclick="playGame('reasoning')">🎯 Reasoning Puzzle</div>
+                <div class="game-card" onclick="playGame('focus')">⚡ Focus Training</div>
+            </div>
+            <div id="imagesPanel" class="panel-content">
+                <h3>🎨 Generate Image</h3>
+                <input type="text" id="imagePrompt" placeholder="Describe an image..." class="image-input">
+                <button onclick="generateImage()" class="action-btn">Generate</button>
+                <div id="generatedImage"></div>
+            </div>
+            <div id="adminPanel" class="panel-content">
+                <h3>🔧 Owner Settings</h3>
+                <div id="apiKeysList"></div>
+                <button onclick="showAddApiKey()" class="action-btn">+ Add API Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="apiKeyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Add API Key</h3>
+            <select id="modelSelect">
+                <option value="gpt-5">GPT-5</option>
+                <option value="claude-sonnet-4">Claude Sonnet 4</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="perplexity-sonar-pro">Perplexity Sonar Pro</option>
+            </select>
+            <input type="password" id="apiKeyInput" placeholder="API Key">
+            <button onclick="saveApiKey()">Save</button>
+            <button onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
